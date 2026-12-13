@@ -1,0 +1,29 @@
+VERIFYAI — WINDOWS QUICK START (NO DOCKER)
+
+1) Create a Supabase project at https://supabase.com/.
+2) Enable the vector extension (Database > Extensions > vector).
+3) Run backend/migrations/001_init.sql in Supabase SQL Editor.
+4) Open PowerShell in this project folder:
+
+   cd backend
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   Copy-Item .env.example .env
+
+5) Edit backend\.env and paste your Supabase Session Pooler URL into DATABASE_URL.
+   Add JWT_SECRET and GEMINI_API_KEY too.
+6) Start backend:
+
+   python -m uvicorn app.main:app --reload --port 8000
+
+7) Open a second PowerShell window, go to frontend:
+
+   cd path\to\verifyai\frontend
+   npm install
+   Copy-Item .env.example .env.local
+   npm run dev
+
+8) Open http://localhost:3000
+
+Full instructions are in README.md. No Docker Desktop required.
