@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: verifyai-api
@@ -18,6 +19,8 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+        value: gemini-3.5-flash-lite
       - key: GEMINI_EMBEDDING_MODEL
         value: gemini-embedding-001
+      - key: EMBEDDING_DIMENSIONS
+        value: "768"
